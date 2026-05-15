@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE News Hub | Intelligence Platform</title>
+    <!-- Typography: Outfit for headers, Pretendard for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    
+    <!-- 아이콘 -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Overlay (Login/Signup) -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="material-symbols-rounded">analytics</span>
+                    <span>NICE News Hub</span>
+                </div>
+                <p id="auth-subtitle">서비스 이용을 위해 로그인해주세요.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="input-group">
+                    <label>사번</label>
+                    <input type="text" id="login-emp-id" placeholder="사번을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label>이름</label>
+                    <input type="text" id="login-name" placeholder="이름을 입력하세요" required>
+                </div>
+                <button type="submit" class="auth-btn">로그인</button>
+                <p class="auth-toggle">계정이 없으신가요? <a href="#" id="go-signup">회원가입</a></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <label>사번</label>
+                    <input type="text" id="signup-emp-id" placeholder="사번을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label>이름</label>
+                    <input type="text" id="signup-name" placeholder="이름을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label>연락처</label>
+                    <input type="text" id="signup-contact" placeholder="010-0000-0000" required>
+                </div>
+                <button type="submit" class="auth-btn">회원가입</button>
+                <p class="auth-toggle">이미 계정이 있으신가요? <a href="#" id="go-login">로그인</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Weather Ticker Bar -->
+    <div id="weather-ticker" class="ticker-bar">
+        <div id="ticker-wrapper" class="ticker-wrapper">
+            <div id="ticker-content" class="ticker-content">
+                <!-- Weather items will be injected here -->
+                <span class="ticker-item">날씨 정보를 불러오는 중입니다...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation (Distinctive Layout) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="material-symbols-rounded">analytics</span>
+                    <span>NICE Hub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <p class="nav-label">Main Business</p>
+                    <button class="nav-btn active" data-category="회사동향">
+                        <span class="material-symbols-rounded">corporate_fare</span>
+                        회사동향
+                    </button>
+                    <button class="nav-btn" data-category="CB">
+                        <span class="material-symbols-rounded">credit_score</span>
+                        CB (개인신용)
+                    </button>
+                    <button class="nav-btn" data-category="기업정보">
+                        <span class="material-symbols-rounded">domain</span>
+                        기업정보
+                    </button>
+                    <button class="nav-btn" data-category="데이터사업">
+                        <span class="material-symbols-rounded">database</span>
+                        데이터사업
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-label">Market Intelligence</p>
+                    <button class="nav-btn" data-category="주가">
+                        <span class="material-symbols-rounded">trending_up</span>
+                        주가/시황
+                    </button>
+                    <button class="nav-btn" data-category="기업개황">
+                        <span class="material-symbols-rounded">business_center</span>
+                        기업개황
+                    </button>
+                    <button class="nav-btn" id="bookmark-view-btn">
+                        <span class="material-symbols-rounded">bookmark</span>
+                        북마크
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="download-btn" class="action-btn-sidebar">
+                    <span class="material-symbols-rounded">download</span>
+                    CSV 추출
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="text" id="search-input" placeholder="관심 키워드 검색...">
+                    <kbd id="search-btn">Enter</kbd>
+                </div>
+                <div class="user-profile">
+                    <button id="logout-btn" class="logout-btn" style="display: none;">
+                        <span class="material-symbols-rounded" style="font-size: 1.2rem;">logout</span>
+                        로그아웃
+                    </button>
+                    <span class="material-symbols-rounded">notifications</span>
+                    <div class="avatar" id="user-avatar">N</div>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- Stock Header (Asymmetric) -->
+                <section id="stock-info-section" class="stock-info-wrapper" style="display: none;">
+                    <div class="stock-hero">
+                        <div class="stock-main-info">
+                            <h2 class="stock-title">나이스평가정보 (030190)</h2>
+                            <div class="price-display">
+                                <span id="current-price" class="p-price">--</span>
+                                <span id="price-change" class="p-change">--</span>
+                            </div>
+                            <p id="stock-time" class="p-time">Updated: --</p>
+                        </div>
+                        <div class="stock-insights">
+                            <div class="insight-card">
+                                <span class="i-label">기술 지표</span>
+                                <span id="tech-signal" class="i-value">--</span>
+                            </div>
+                            <div class="insight-card highlight">
+                                <span class="i-label">투자 의견</span>
+                                <span id="market-signal" class="i-value">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="page-header">
+                    <h2 class="page-title">
+                        <span id="category-title">회사동향</span>
+                        <small>Intelligence Feed</small>
+                    </h2>
+                </div>
+
+                <div id="loading" class="loading-state">
+                    <span class="material-symbols-rounded loading-icon">sync</span>
+                </div>
+
+                <div id="error" class="error-state" style="display: none;">
+                    <span class="material-symbols-rounded">error</span>
+                    <p>데이터 로딩 실패</p>
+                </div>
+
+                <div id="news-grid" class="news-masonry">
+                    <!-- Cards will be injected here -->
+                </div>
+
+                <!-- 기업개황 섹션 -->
+                <section id="company-info-section" class="company-info-wrapper" style="display: none;">
+                    <div class="company-search-card">
+                        <div class="input-group">
+                            <label for="corp-code-input">공시회사 고유번호 (8자리)</label>
+                            <div class="input-with-button">
+                                <input type="text" id="corp-code-input" placeholder="00155554" maxlength="8">
+                                <button id="fetch-company-btn" class="primary-btn">조회</button>
+                            </div>
+                            <p class="input-hint">* 예시: 나이스평가정보(00155554)</p>
+                        </div>
+                    </div>
+                    <div id="company-result-container" class="company-result-grid">
+                        <!-- API 결과가 여기에 렌더링됩니다. -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
